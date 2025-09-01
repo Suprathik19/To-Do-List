@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List</title>
+    <link rel="stylesheet" href="style.css">
+     <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+</head>
+<body>
+    <div class="container">
+        <div id="add">
+            <input type="text" name="task" id="todo" placeholder="Enter Your Task...">
+            <button id="add-task" sr>Add Task</button>
+        </div>
+        <div id="add-task1">
+        </div>
+    </div>
+    <script>
+        let addbtn=document.getElementById("add-task");
+        let display=document.getElementById("add-task1");
+        let inputele=document.getElementById("todo");
+       
+
+        addbtn.addEventListener('click',(e)=>{
+            let val=inputele.value
+            if(val.length==0){
+                alert("Enter Task")
+            }
+            else{
+            display.innerHTML+=` 
+            <div class="tasks">
+                <span>${val}</span>
+                <button class="delete"><i class="ri-delete-bin-7-fill" style="color:red"></i></button>
+            </div>`
+            let d=document.querySelectorAll('.delete');
+            for(i=0;i<d.length;i++){
+                d[i].onclick=function(){
+                    console.log(this);
+                    this.parentNode.remove()
+                    
+                }
+            }
+            inputele.value=""
+         }
+        })
+        
+    </script>
+</body>
+</html>
